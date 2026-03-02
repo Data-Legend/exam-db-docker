@@ -91,28 +91,7 @@ On first run you will see the `.bacpac` being imported. On subsequent runs, the 
 
 ## System Architecture
 
-```
-docker-compose.yaml          docker compose up --build
-        │                            │
-        ▼                            ▼
-   ┌──────────┐  build   ┌────────────────────┐
-   │ .env file │──────────│  dockerfile        │
-   │ SA_PASSWORD│         │  SQL Server 2022   │
-   │ HOST_SQL_PORT│       │  + sqlpackage      │
-   └──────────┘          │  + init script     │
-                          │  + ExamsSystem.bacpac│
-                          └────────┬───────────┘
-                                   │ ENTRYPOINT
-                                   ▼
-                       ┌──────────────────────┐
-                       │ init-and-run.sh       │
-                       │  1. Start SQL Server  │
-                       │  2. Wait for ready    │
-                       │  3. Check if DB exists│
-                       │  4. Import if needed  │
-                       │  5. Print table count │
-                       └──────────────────────┘
-```
+![System Architecture](explore-examsdb/images/System_Architecture.png)
 
 ### Component Overview
 
