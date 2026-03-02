@@ -5,9 +5,9 @@ services:
       dockerfile: dockerfile
     environment: # SQL Server runtime settings.
       - ACCEPT_EULA=Y # Required to accept SQL Server license terms.
-      - SA_PASSWORD=${SA_PASSWORD} # get SA login password loaded from .env file.
-    ports: # Map host port from env file to SQLServer_port 1433 in container.
-      - "${HOST_SQL_PORT:-14330}:1433" #default is 14330 on host but can be cahnged from .env file
+      - SA_PASSWORD=${SA_PASSWORD} # Get SA login password loaded from .env file.
+    ports: # Map host port from env file to SQL Server port 1433 in container.
+      - "${HOST_SQL_PORT:-14330}:1433" # Default host port is 14330 and can be changed from .env file.
     volumes:
       - sqlserver_vol:/var/opt/mssql # Persist SQL Server data files.
     networks: # Network name.

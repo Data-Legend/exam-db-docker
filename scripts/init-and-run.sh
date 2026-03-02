@@ -60,7 +60,7 @@ if [ "$TABLE_COUNT" = "-1" ]; then
   echo "ExamsSystem database was not found! Try to restart the service"
 else
   echo "The ExamsSystem db has $TABLE_COUNT tables"
-  echo "You can use sqlcmd to interact with the db, or connect via VSCode!"
+  echo "You can use sqlcmd to interact with the db, or connect via VSCode via $HOST_SQL_PORT port and your login!"
 fi
 
 # Keep container running by waiting on SQL Server process.
