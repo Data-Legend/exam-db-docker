@@ -62,7 +62,14 @@ This project wraps the `ExamsSystem` database (a full online-examination platfor
 
 ## Getting Started
 
-**1. Configure environment variables**
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Data-Legend/exam-db-docker.git
+cd exam-db-docker
+```
+
+**2. Configure environment variables**
 
 Create a `.env` file in the project root (next to `docker-compose.yaml`):
 
@@ -73,19 +80,19 @@ HOST_SQL_PORT=14330
 
 > `SA_PASSWORD` must meet SQL Server complexity requirements (min 8 chars, uppercase + lowercase + digit/symbol).
 
-**2. Build and start**
+**3. Build and start**
 
 ```bash
 docker compose up --build
 ```
 
-**3. Verify in the logs**
+**4. Verify in the logs**
 
 On first run you will see the `.bacpac` being imported. On subsequent runs, the import is skipped:
 
 ![Container Ready and DB Status](explore-examsdb/images/systemisready.png)
 
-**4. Connect and query** (see [Connecting to the Database](#connecting-to-the-database) below).
+**5. Connect and query** (see [Client Connectivity](#client-connectivity) below).
 
 ---
 
