@@ -3,21 +3,19 @@ services:
     build: # Build image from the current directory.
       context: .
       dockerfile: dockerfile
-    container_name: examsdb_sqlserver # Fixed container name.
     environment: # SQL Server runtime settings.
       - ACCEPT_EULA=Y # Required to accept SQL Server license terms.
-      - SA_PASSWORD=Mahmoud_2026 # SA login password.
-    ports:
-      - "14330:1433" # Map free host port 14330 to SQL Server port 1433 in container.
+      - SA_PASSWORD=${SA_PASSWORD} # get SA login password loaded from .env file.
+    ports: # Map host port from env file to SQLServer_port 1433 in container.
+      - "${HOST_SQL_PORT:-14330}:1433" #default is 14330 on host but can be cahnged from .env file
     volumes:
       - sqlserver_vol:/var/opt/mssql # Persist SQL Server data files.
-    networks:         #network name
+    networks: # Network name.
       - examsdb_network
-    #restart: unless-stopped # Restart unless explicitly stopped.
+    # restart: unless-stopped # Restart unless explicitly stopped.
 
 networks:
-  examsdb_network:       
+  examsdb_network:
 
 volumes:
   sqlserver_vol: # Named volume for SQL Server persistence.
-

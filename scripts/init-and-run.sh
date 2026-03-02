@@ -14,9 +14,19 @@ if [ ! -x "$SQLCMD_BIN" ]; then
   SQLCMD_BIN="/opt/mssql-tools/bin/sqlcmd"
 fi
 
-# Wait until SQL Server accepts connections by testing basic "SELECT 1" and trying after 2 seconds if this fails.
+# Limit SQL Server readiness wait to avoid infinite loop on wrong config.
+MAX_WAIT_SECONDS=180
+ELAPSED=0
+
+# Wait until SQL Server accepts connections by testing basic "SELECT 1".
 until "$SQLCMD_BIN" -S localhost -U sa -P "$SA_PASSWORD" -Q "SELECT 1" -C >/dev/null 2>&1; do
-  sleep 2 # Retry every 2 seconds until SQL Server is ready + it gets $SA_PASSWORD defined in docker-compose.yaml.
+  sleep 2 # Retry every 2 seconds until SQL Server is ready.
+  ELAPSED=$((ELAPSED + 2)) #update waited time
+  if [ "$ELAPSED" -ge "$MAX_WAIT_SECONDS" ]; then #if waited time > max_wait
+    echo "SQL Server readiness timeout after ${MAX_WAIT_SECONDS}s."
+    echo "Possible reasons: wrong SA_PASSWORD, SQL Server startup failure, or connection configuration issue."
+    exit 1
+  fi
 done
 
 # Check whether ExamsSystem database already exists.
