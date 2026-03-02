@@ -8,10 +8,10 @@ One command brings up a fully initialized database — ready for development, ex
 ## Contents
 
 - [About](#about)
+- [System Architecture](#system-architecture)
 - [Key Features](#key-features)
 - [Requirements](#requirements)
 - [Getting Started](#getting-started)
-- [System Architecture](#system-architecture)
 - [Data Persistence](#data-persistence)
 - [Client Connectivity](#client-connectivity)
 - [Health Check](#health-check)
@@ -36,6 +36,21 @@ This project wraps the `ExamsSystem` database (a full online-examination platfor
 - Developers who need a local copy of the Examination System database.
 - Database learners exploring a real-world relational schema.
 - Teams that want a reproducible, one-command database environment.
+
+---
+
+## System Architecture
+
+![System Architecture](explore-examsdb/images/System_Architecture.png)
+
+### Component Overview
+
+| File | Role |
+| :--- | :--- |
+| `docker-compose.yaml` | Orchestrates the `sqlserver` service; loads `.env`; maps host port to `1433`; mounts named volume `sqlserver_vol` to `/var/opt/mssql` |
+| `dockerfile` | Extends `mcr.microsoft.com/mssql/server:2022-latest`; installs `sqlpackage` for `.bacpac` import; copies the startup script and backup |
+| `scripts/init-and-run.sh` | Entrypoint — starts SQL Server in the background, polls readiness with a 180 s timeout, conditionally imports the backup, prints health info |
+| `backups/ExamsSystem.bacpac` | Portable database backup containing schema + seed data |
 
 ---
 
@@ -93,21 +108,6 @@ On first run you will see the `.bacpac` being imported. On subsequent runs, the 
 ![Container Ready and DB Status](explore-examsdb/images/systemisready.png)
 
 **5. Connect and query** (see [Client Connectivity](#client-connectivity) below).
-
----
-
-## System Architecture
-
-![System Architecture](explore-examsdb/images/System_Architecture.png)
-
-### Component Overview
-
-| File | Role |
-| :--- | :--- |
-| `docker-compose.yaml` | Orchestrates the `sqlserver` service; loads `.env`; maps host port to `1433`; mounts named volume `sqlserver_vol` to `/var/opt/mssql` |
-| `dockerfile` | Extends `mcr.microsoft.com/mssql/server:2022-latest`; installs `sqlpackage` for `.bacpac` import; copies the startup script and backup |
-| `scripts/init-and-run.sh` | Entrypoint — starts SQL Server in the background, polls readiness with a 180 s timeout, conditionally imports the backup, prints health info |
-| `backups/ExamsSystem.bacpac` | Portable database backup containing schema + seed data |
 
 ---
 
